@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Abhishek Bhargava | Developer Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f7fb;
+      --surface: #ffffff;
+      --text: #12213b;
+      --muted: #5b6b83;
+      --line: #e3e8f1;
+      --accent: #2459c8;
+      --chip: #f0f5ff;
+      --shadow: 0 24px 60px rgba(26, 50, 90, .12), 0 4px 12px rgba(26, 50, 90, .05);
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #081326;
+      --surface: #101f38;
+      --text: #f3f7ff;
+      --muted: #a8b8d2;
+      --line: #263b5a;
+      --accent: #73a7ff;
+      --chip: #142b4d;
+      --shadow: 0 24px 60px rgba(0, 0, 0, .34), 0 4px 12px rgba(0, 0, 0, .18);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(ellipse at 15% 0%, rgba(54, 112, 218, .12), transparent 45%), var(--page);
+      transition: background-color .25s ease, color .25s ease;
+    }
+
+    .page {
+      width: min(780px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(24px, 6vh, 64px) 0 40px;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand, .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand { color: var(--muted); font-size: .9rem; font-weight: 700; letter-spacing: .01em; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2563d5, #183c91);
+      color: white;
+      font: 700 15px ui-monospace, Consolas, monospace;
+    }
+
+    .theme-toggle {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: var(--surface);
+      color: var(--text);
+      font: 600  .875rem system-ui, sans-serif;
+      cursor: pointer;
+      transition: background-color .25s ease, border-color .25s ease, transform .2s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-2px); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    .theme-toggle .moon, [data-theme="dark"] .theme-toggle .sun { display: none; }
+    [data-theme="dark"] .theme-toggle .moon { display: block; }
+
+    .profile-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      transition: background-color .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .cover {
+      position: relative;
+      height: clamp(150px, 25vw, 210px);
+      overflow: hidden;
+      background: linear-gradient(115deg, #0b2347 0%, #164b91 55%, #087e9d 100%);
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: linear-gradient(to right, transparent, black);
+    }
+    .cover-art {
+      position: absolute;
+      width: 58%;
+      height: 150%;
+      right: -4%;
+      top: -25%;
+      opacity: .7;
+    }
+    .cover-label {
+      position: absolute;
+      top: 24px;
+      left: clamp(22px, 5vw, 42px);
+      color: #e5e2ff;
+      font: 600 .7rem ui-monospace, Consolas, monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .card-content { position: relative; padding: 0 clamp(24px, 5vw, 48px) 36px; }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 96px;
+      height: 96px;
+      margin-top: -48px;
+      margin-bottom: 20px;
+      position: relative;
+      border: 5px solid var(--surface);
+      border-radius: 26px;
+      color: #fff;
+      background: linear-gradient(135deg, #3478e5, #183c91);
+      box-shadow: 0 5px 15px rgba(46, 36, 125, .22);
+      font-size: 2.1rem;
+      font-weight: 750;
+      letter-spacing: -.06em;
+    }
+
+    h1 { margin: 0; font-size: clamp(2rem, 5.5vw, 3rem); line-height: 1.08; letter-spacing: -.06em; }
+    .role { margin: 10px 0 0; color: var(--accent); font-size: 1.15rem; font-weight: 700; }
+    .description { max-width: 560px; margin: 18px 0 30px; color: var(--muted); line-height: 1.75; font-size: 1.03rem; }
+    .skills { border-top: 1px solid var(--line); padding-top: 25px; }
+    .skills h2 { margin: 0 0 14px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; padding: 0; margin: 0; list-style: none; }
+    .skill-list li {
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--accent);
+      font-size: .9rem;
+      font-weight: 650;
+      box-shadow: 0 2px 0 rgba(36, 89, 200, .03);
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .skill-list li:hover { transform: translateY(-3px); background: var(--surface); border-color: var(--accent); box-shadow: 0 8px 18px rgba(36, 89, 200, .12); }
+    .skill-list li:focus-within { outline: 3px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+    .contact { margin-top: 30px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .contact h2 { margin: 0 0 7px; font-size: 1rem; letter-spacing: .01em; }
+    .contact-copy { margin: 0 0 16px; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+    .contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .copy-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 17px;
+      border: 1px solid #2459c8;
+      border-radius: 11px;
+      background: #2459c8;
+      color: #fff;
+      font: 700 .9rem system-ui, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 7px 15px rgba(36, 89, 200, .18);
+      transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .copy-email:hover { transform: translateY(-2px); background: #1c49aa; box-shadow: 0 10px 20px rgba(36, 89, 200, .24); }
+    .copy-email:active { transform: translateY(0); }
+    .copy-email:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 3px; }
+    .copy-email svg { width: 17px; height: 17px; }
+    .copy-status { min-height: 1.25em; color: var(--muted); font-size: .84rem; }
+    .copy-status.success { color: #168258; }
+    [data-theme="dark"] .copy-status.success { color: #6dd8a9; }
+    .page-footer { margin: 22px 0 0; text-align: center; color: var(--muted); font-size: .8rem; }
+
+    @media (max-width: 480px) {
+      .page { width: calc(100% - 28px); padding-top: 22px; }
+      .toolbar { margin-bottom: 18px; }
+      .profile-card { border-radius: 20px; }
+      .avatar { width: 82px; height: 82px; margin-top: -41px; border-radius: 22px; font-size: 1.8rem; }
+      .cover-art { width: 70%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="toolbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span> Developer profile</div>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>
+        </svg>
+        <span id="theme-label">Light</span>
+      </button>
+    </header>
+
+    <main>
+      <article class="profile-card" aria-labelledby="profile-name">
+        <div class="cover" aria-hidden="true">
+          <span class="cover-label">Profile / 01</span>
+          <svg class="cover-art" viewBox="0 0 360 240" fill="none" stroke="white" stroke-width="1.2">
+            <g transform="translate(190 120) rotate(-28)">
+              <ellipse rx="150" ry="44"/><ellipse rx="150" ry="60"/>
+              <ellipse rx="150" ry="78"/><ellipse rx="150" ry="96"/>
+              <ellipse rx="150" ry="114"/>
+            </g>
+          </svg>
+        </div>
+        <div class="card-content">
+          <div class="avatar" aria-hidden="true">AB</div>
+          <h1 id="profile-name">Abhishek Bhargava</h1>
+          <p class="role">Full Stack Developer</p>
+          <p class="description">Building scalable web applications and secure backend APIs.</p>
+          <section class="skills" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Technical skills</h2>
+            <ul class="skill-list">
+                <li>JavaScript</li>
+              <li>TypeScript</li>
+              <li>Node.js</li>
+              <li>React.js</li>
+              <li>PostgreSQL</li>
+              <li>MongoDB</li>
+              <li>Express.js</li>
+              <li>Redux Toolkit</li>
+              <li>Next.js</li>
+            </ul>
+          </section>
+          <section class="contact" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Let’s connect</h2>
+            <p class="contact-copy">Reach out for collaborations, ideas, or a quick conversation.</p>
+            <div class="contact-actions">
+              <button class="copy-email" type="button" id="copy-email" aria-describedby="copy-status" data-email="bhargavaabhishek2002@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy email
+              </button>
+              <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </section>
+        </div>
+      </article>
+    </main>
+    <footer class="page-footer">Developer profile · Abhishek Bhargava</footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    const copyButton = document.getElementById('copy-email');
+    const copyStatus = document.getElementById('copy-status');
+    const storageKey = 'developer-profile-theme';
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      root.dataset.theme = isDark ? 'dark' : 'light';
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      label.textContent = isDark ? 'Dark' : 'Light';
+    }
+
+    let savedTheme;
+    try {
+      savedTheme = localStorage.getItem(storageKey);
+    } catch {
+      // The toggle still works when browser storage is unavailable.
+    }
+
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    applyTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemTheme);
+
+    toggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem(storageKey, nextTheme);
+      } catch {
+        // Storage is optional, especially when opening the file locally.
+      }
+    });
+
+    async function copyEmail() {
+      const email = copyButton.dataset.email;
+      copyStatus.className = 'copy-status';
+      copyStatus.textContent = '';
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const emailField = document.createElement('textarea');
+          emailField.value = email;
+          emailField.setAttribute('readonly', '');
+          emailField.style.position = 'fixed';
+          emailField.style.opacity = '0';
+          document.body.appendChild(emailField);
+          emailField.select();
+          try {
+            if (!document.execCommand('copy')) throw new Error('Copy command failed');
+          } finally {
+            emailField.remove();
+          }
+        }
+        copyStatus.className = 'copy-status success';
+        copyStatus.textContent = 'Email copied successfully!';
+      } catch (error) {
+        copyStatus.textContent = 'Unable to copy email. Please copy it manually: ' + email;
+      }
+    }
+
+    copyButton.addEventListener('click', copyEmail);
+  </script>
+</body>
+</html>
